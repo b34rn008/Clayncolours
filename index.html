@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Clay’n Colours — Opening Soon</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Comic Sans MS', cursive, sans-serif;
+      background: linear-gradient(135deg, #ffdee9, #b5fffc);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      color: #444;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .container {
+      background: #fff;
+      padding: 3rem;
+      border-radius: 2rem;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+      max-width: 600px;
+      animation: popIn 1.5s ease;
+      position: relative;
+      z-index: 1;
+    }
+
+    h1 {
+      font-size: 3rem;
+      background: linear-gradient(90deg, #ff9a9e, #fad0c4, #fbc2eb, #a1c4fd);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      font-weight: bold;
+      margin: 0;
+    }
+
+    p {
+      font-size: 1.2rem;
+      margin: 1rem 0 2rem;
+      color: #666;
+    }
+
+    h2 {
+      margin-top: 1rem;
+      font-size: 2rem;
+      color: #ff6f91;
+    }
+
+    form {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    input[type="email"] {
+      padding: 0.8rem 1rem;
+      border-radius: 50px;
+      border: 2px solid #a1c4fd;
+      font-size: 1rem;
+      flex: 1;
+      min-width: 200px;
+    }
+
+    .btn {
+      background: #a1c4fd;
+      color: white;
+      padding: 0.8rem 1.5rem;
+      border-radius: 50px;
+      border: none;
+      font-size: 1rem;
+      font-weight: bold;
+      cursor: pointer;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+    }
+
+    .message {
+      margin-top: 1.5rem;
+      font-size: 1rem;
+      font-weight: bold;
+      color: #4caf50;
+      display: none;
+    }
+
+    footer {
+      margin-top: 2rem;
+      font-size: 0.9rem;
+      color: #777;
+    }
+
+    .blob {
+      position: absolute;
+      border-radius: 50%;
+      opacity: 0.6;
+      animation: float 6s ease-in-out infinite;
+      z-index: 0;
+    }
+    .blob1 {
+      width: 200px;
+      height: 200px;
+      background: #ffb6b9;
+      top: -50px;
+      left: -50px;
+    }
+    .blob2 {
+      width: 150px;
+      height: 150px;
+      background: #b5fffc;
+      bottom: -40px;
+      right: -40px;
+      animation-delay: 3s;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-20px); }
+    }
+
+    @keyframes popIn {
+      0% { transform: scale(0.8); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+  <div class="blob blob1"></div>
+  <div class="blob blob2"></div>
+
+  <div class="container">
+    <h1>Clay’n Colours</h1>
+    <p><em>Crafting joy, one color at a time.</em></p>
+
+    <h2>🎉 Opening Soon 🎉</h2>
+    <p>We’re shaping something vibrant, playful, and handmade — just for you.<br>
+       Stay tuned while we bring clay & colours together!</p>
+
+    <!-- Notify Me Form -->
+    <form id="notifyForm">
+      <input type="email" name="user_email" placeholder="Enter your email" required>
+      <button class="btn" type="submit">Notify Me</button>
+    </form>
+    <div class="message" id="thankYou">✅ Thanks! We’ll notify you soon.</div>
+
+    <footer>© 2025 Clay’n Colours | Handmade with love 💖</footer>
+  </div>
+
+  <!-- EmailJS Integration -->
+  <script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+  <script>
+    emailjs.init("2Umb0eAq2Erz_69OZ"); // Public Key
+
+    const form = document.getElementById('notifyForm');
+    const message = document.getElementById('thankYou');
+
+    form.addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      emailjs.sendForm('service_6bt8kly', 'template_51oqt26', this)
+        .then(() => {
+          message.style.display = 'block';
+          form.reset();
+        }, (error) => {
+          alert("❌ Something went wrong: " + JSON.stringify(error));
+        });
+    });
+  </script>
+</body>
+</html>
